@@ -1,23 +1,32 @@
 <template>
-    <div class="navds-checkbox navds-checkbox--m" style={setDefaultStyle}>
-        <input
-            id={setId}
-            aria-invalid="false"
-            type="checkbox"
-            class="navds-checkbox__input"
-            onclick={handleCheckboxClick}
-            data-id="checkbox dataid"
-            name={name}
-            form={form}
-            aria-label={ariaLabelValue}
-            title={title}
-        />
-        <div class="navds-checkbox__label navds-body-short">
-            <label for={setId} style={labelFontSize}>{label}</label>
-            <c-helptext if:true={isHelpText} text={helptextContent} hover-text={helptextHovertext}></c-helptext>
-        </div>
+  <div class="navds-checkbox navds-checkbox--m" style={setDefaultStyle}>
+    <input
+      id={setId}
+      aria-invalid="false"
+      type="checkbox"
+      class="navds-checkbox__input"
+      onclick={handleCheckboxClick}
+      data-id="checkbox dataid"
+      name={name}
+      form={form}
+      aria-label={ariaLabelValue}
+      title={title}
+      disabled={disabled}
+    />
+    <div class="navds-checkbox__label navds-body-short">
+      <label for={setId} style={labelFontSize}>{label}</label>
+      <c-helptext
+        if:true={isHelpText}
+        text={helptextContent}
+        hover-text={helptextHovertext}
+      ></c-helptext>
     </div>
-    <div if:true={showErrorText} class="navds-error-message navds-error-message--m navds-label" style={errorFontSize}>
-        {errorText}
-    </div>
+  </div>
+  <div
+    if:true={showErrorText}
+    class="navds-error-message navds-error-message--m navds-label"
+    style={errorFontSize}
+  >
+    {errorText}
+  </div>
 </template>
