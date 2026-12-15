@@ -7,6 +7,18 @@ global class PersonAccountUserRegHandler implements Auth.RegistrationHandler {
 
         DefaultCommunityProfile__c defaultCommunityProfiles = DefaultCommunityProfile__c.getOrgDefaults();
         String defaultCommunityPlusLoginCommunityId = defaultCommunityProfiles.DefaultCommunityPlusLoginCommunityId__c; // The id for Aa-registeret Community
+
+        // Debug log for Aa-registeret Community : temporary logging to verify community IDs
+        if ('0DB2o000000Ug6i'.equals(communityId) || '0DB2o000000Ug6iGAC'.equals(communityId)) {
+            System.debug('Aa-registeret: mottatt=' + communityId +
+                        ' (lengde=' + communityId.length() + ')' +
+                        ', konfigurert=' + defaultCommunityPlusLoginCommunityId +
+                        ' (lengde=' + (defaultCommunityPlusLoginCommunityId == null ? 'mangler'
+                            : String.valueOf(defaultCommunityPlusLoginCommunityId.length())) + ')' +
+                        ', tekstmatch=' + (communityId == defaultCommunityPlusLoginCommunityId)
+            );
+        }
+
         if (
             communityId != null &&
             defaultCommunityPlusLoginCommunityId != null &&
@@ -31,6 +43,18 @@ global class PersonAccountUserRegHandler implements Auth.RegistrationHandler {
         String communityId = data.attributeMap.get('sfdc_networkid');
         DefaultCommunityProfile__c defaultCommunityProfiles = DefaultCommunityProfile__c.getOrgDefaults();
         String defaultCommunityPlusLoginCommunityId = defaultCommunityProfiles.DefaultCommunityPlusLoginCommunityId__c; // The id for Aa-registeret Community
+
+        // Debug log for Aa-registeret Community : temporary logging to verify community IDs
+        if ('0DB2o000000Ug6i'.equals(communityId) || '0DB2o000000Ug6iGAC'.equals(communityId)) {
+            System.debug('Aa-registeret: mottatt=' + communityId +
+                        ' (lengde=' + communityId.length() + ')' +
+                        ', konfigurert=' + defaultCommunityPlusLoginCommunityId +
+                        ' (lengde=' + (defaultCommunityPlusLoginCommunityId == null ? 'mangler'
+                            : String.valueOf(defaultCommunityPlusLoginCommunityId.length())) + ')' +
+                        ', tekstmatch=' + (communityId == defaultCommunityPlusLoginCommunityId)
+            );
+        }
+
         if (
             communityId != null &&
             defaultCommunityPlusLoginCommunityId != null &&
